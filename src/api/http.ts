@@ -36,8 +36,17 @@ export async function http<T>(path: string, options: HttpOptions = {}) {
 
   if (!response.ok) {
     const errorMessage = data?.message ?? response.statusText
-    throw new Error(typeof errorMessage === 'string' ? errorMessage : 'Error en la solicitud')
+    const errorData = data?.data
+
+    const errorObj = {
+      success: false,
+      message: typeof errorMessage === 'string' ? errorMessage : 'Error en la solicitud',
+      data: errorData,
+    }
+
+    throw new Error(errorObj.message)
   }
 
   return data as T
 }
+

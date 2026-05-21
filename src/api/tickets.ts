@@ -18,6 +18,19 @@ export interface TicketResponse {
   closedAt: string | null
 }
 
+export interface CreateTicketDto {
+  titulo: string
+  descripcion: string
+  prioridad: string
+  categoriaId?: number | null
+}
+
+export interface CategoryResponse {
+  id: number
+  nombre: string
+  descripcion?: string
+}
+
 interface ApiResponse<T> {
   success: boolean
   message: string
@@ -26,5 +39,18 @@ interface ApiResponse<T> {
 
 export async function getTickets() {
   const response = await http<ApiResponse<TicketResponse[]>>('/tickets')
+  return response.data
+}
+
+export async function createTicket(data: CreateTicketDto) {
+  const response = await http<ApiResponse<TicketResponse>>('/tickets', {
+    method: 'POST',
+    body: data,
+  })
+  return response.data
+}
+
+export async function getCategories() {
+  const response = await http<ApiResponse<CategoryResponse[]>>('/categorias')
   return response.data
 }
